@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deniz Aksoy | Portföy</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="logo">Bİ Portföy</div>
+        <div class="nav-links">
+          <a href="#sections">Bölümler</a>
+          <a href="/admin.html">Admin</a>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <div>
+          <p class="eyebrow">Yeni nesil portföy</p>
+          <h1 id="site-name">Yükleniyor...</h1>
+          <p id="site-tagline" class="lead"></p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#sections">Keşfet</a>
+            <a class="btn ghost" href="/admin.html">Dashboard</a>
+          </div>
+        </div>
+        <div class="hero-preview">
+          <canvas id="hero-canvas" width="480" height="360" aria-label="Canlı ön izleme"></canvas>
+          <div class="hero-preview-label">Canlı Ön İzleme</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="sections">
+      <div class="section-grid" id="section-grid"></div>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Admin dashboard</strong> ile her bölümü düzenle, sıralamayı değiştir.
+      </div>
+      <a href="/admin.html">Dashboard'a git</a>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
