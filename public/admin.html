@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Portföy</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="admin-body">
+    <header class="admin-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Sayfa düzenini baştan sona düzenleyin.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="btn ghost" href="/">Siteyi Gör</a>
+      </div>
+    </header>
+
+    <main class="admin-layout">
+      <section class="panel notice" id="backend-notice" hidden>
+        <h2>Yerel Mod</h2>
+        <p>
+          Backend erişilemiyor. Değişiklikler tarayıcıda saklanacak ve sayfa yenilendiğinde
+          kalacaktır, ancak sunucuya yazılamayacaktır.
+        </p>
+      </section>
+      <section class="panel">
+        <h2>Site Ayarları</h2>
+        <form id="site-form" class="form-grid">
+          <label>
+            İsim
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Tagline
+            <input type="text" name="tagline" required />
+          </label>
+          <button class="btn primary" type="submit">Kaydet</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Bölümler</h2>
+          <button id="add-section" class="btn primary" type="button">Yeni Bölüm</button>
+        </div>
+        <div id="section-list" class="section-list"></div>
+      </section>
+    </main>
+
+    <template id="section-template">
+      <article class="section-item">
+        <div class="section-meta">
+          <div>
+            <h3 data-field="title"></h3>
+            <p data-field="subtitle"></p>
+          </div>
+          <div class="section-controls">
+            <button data-action="up" class="btn ghost" type="button">↑</button>
+            <button data-action="down" class="btn ghost" type="button">↓</button>
+            <button data-action="delete" class="btn danger" type="button">Sil</button>
+          </div>
+        </div>
+        <form class="section-form">
+          <label>
+            Başlık
+            <input type="text" name="title" required />
+          </label>
+          <label>
+            Alt başlık
+            <input type="text" name="subtitle" required />
+          </label>
+          <label>
+            Açıklama
+            <textarea name="body" rows="3" required></textarea>
+          </label>
+          <label>
+            Görsel URL
+            <input type="url" name="image" required />
+          </label>
+          <label>
+            Düzen
+            <select name="layout">
+              <option value="split-left">Görsel solda</option>
+              <option value="split-right">Görsel sağda</option>
+              <option value="card">Kart</option>
+            </select>
+          </label>
+          <label>
+            CTA
+            <input type="text" name="cta" required />
+          </label>
+          <button class="btn primary" type="submit">Güncelle</button>
+        </form>
+      </article>
+    </template>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>
